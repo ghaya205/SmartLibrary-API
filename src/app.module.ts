@@ -20,6 +20,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       inject: [ConfigService],
       useFactory: (c: ConfigService) => ({
         type: 'mysql',
+         extra: { allowPublicKeyRetrieval: true },
         host: c.getOrThrow<string>('DB_HOST'),
         port: Number(c.getOrThrow('DB_PORT')),
         username: c.getOrThrow<string>('DB_USERNAME'),

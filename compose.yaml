@@ -4,11 +4,12 @@ services:
       context: .
       target: development
     ports:
-      - "127.0.0.1:3021:3001"
+      - "127.0.0.1:3001:3000"
     env_file:
       - .env
     environment:
       DB_HOST: mysql
+      DB_PORT: 3306
       MAIL_HOST: mailpit
     volumes:
       - .:/app
@@ -26,7 +27,7 @@ services:
       MYSQL_USER: ${DB_USERNAME}
       MYSQL_PASSWORD: ${DB_PASSWORD}
     ports:
-      - "127.0.0.1:13307:3307"
+      - "127.0.0.1:23307:3306"
     volumes:
       - db:/var/lib/mysql
     healthcheck:
@@ -41,13 +42,13 @@ services:
     environment:
       PMA_HOST: mysql
     ports:
-      - "127.0.0.1:8092:81"
+      - "127.0.0.1:8093:80"
 
   mailpit:
     image: axllent/mailpit:latest
     ports:
-      - "127.0.0.1:8026:8026"
-      - "127.0.0.1:1026:1026"
+      - "127.0.0.1:8026:8025"
+      - "127.0.0.1:2026:1025"
 
 volumes:
   db:
