@@ -15,5 +15,9 @@ export class User extends TimestampEntity {
   @Column({ select: false }) password: string;
   @Column({ type: 'enum', enum: UserRole, default: UserRole.STUDENT })
   role: UserRole;
+  @Column({ type: 'varchar', nullable: true, select: false })
+  resetTokenHash: string | null;
+  @Column({ type: 'datetime', nullable: true, select: false })
+  resetTokenExpiresAt: Date | null;
   @OneToOne(() => Profile, (p) => p.user) profile: Relation<Profile>;
 }

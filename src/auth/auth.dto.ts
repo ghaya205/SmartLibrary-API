@@ -11,3 +11,20 @@ export class CredentialsDto {
   @MinLength(8)
   password: string;
 }
+
+export class ForgotPasswordDto {
+  @ApiProperty({ example: 'student@example.test' })
+  @IsEmail()
+  email: string;
+}
+
+export class ResetPasswordDto {
+  @ApiProperty()
+  @IsString()
+  token: string;
+
+  @ApiProperty({ example: 'NewStudent123!', format: 'password' })
+  @IsString()
+  @MinLength(8)
+  password: string;
+}
